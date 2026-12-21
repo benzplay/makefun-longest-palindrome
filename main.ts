@@ -46,9 +46,10 @@ function longestPalindrome(chars: string[]): number {
   return best;
 }
 
-const inputDir = "/input";
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const files = readdirSync(inputDir).filter((f) => f.endsWith(".in")).sort();
-mkdirSync("/output", { recursive: true });
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outputDir, { recursive: true });
 
 for (const file of files) {
   const text = readFileSync(join(inputDir, file), "utf8");
@@ -63,5 +64,5 @@ for (const file of files) {
     return String(longestPalindrome(Array.from(clean)));
   });
   const outName = file.slice(0, -".in".length) + ".out";
-  writeFileSync(join("/output", outName), answers.join("\n") + (answers.length ? "\n" : ""));
+  writeFileSync(join(outputDir, outName), answers.join("\n") + (answers.length ? "\n" : ""));
 }
